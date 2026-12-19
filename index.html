@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fertag — Mobile Apps &amp; Certification Tools</title>
+  <meta name="description" content="Fertag conçoit des applications mobiles éducatives pour réussir vos certifications professionnelles et profiter d'expériences simples et efficaces." />
+
+  <!-- GOOGLE SEARCH CONSOLE : collez votre balise meta de validation juste en dessous -->
+  <!-- <meta name="google-site-verification" content="VOTRE_CODE_ICI" /> -->
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --primary: #2563EB;
+      --accent: #38BDF8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 32px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #0B1222;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .logo-badge span {
+      background: linear-gradient(135deg, #F8FAFC 45%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-left: 24px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-live {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .status-soon {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      width: fit-content;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1D4ED8;
+    }
+
+    .contact-box {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo-badge"><span>OA</span></div>
+        <span class="brand-name">Fertag</span>
+      </a>
+      <nav>
+        <a href="#apps">Applications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill">Mobile App Studio · iOS &amp; Android</div>
+        <h1>Des applications mobiles pensées pour apprendre et réussir vos certifications.</h1>
+        <p>
+          Fertag développe et édite des applications mobiles éducatives et des expériences numériques
+          conçues pour préparer efficacement les examens professionnels sur iOS et Android.
+        </p>
+      </section>
+
+      <section id="apps">
+        <h2 class="section-title">Nos applications</h2>
+        <div class="apps-grid">
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <h3>AMF Prep 2026 : Certification</h3>
+                <span class="status status-live">Disponible iOS</span>
+              </div>
+              <p style="margin-top: 12px;">
+                Entraînement complet à l'examen de certification AMF avec QCM thématiques,
+                examens blancs chronométrés et suivi de progression. Bientôt disponible sur Android.
+              </p>
+            </div>
+            <a class="btn" href="https://apps.apple.com/app/id6840006375" target="_blank" rel="noopener noreferrer">
+              Voir sur l'App Store
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <h3>Part 107 Drone Coach</h3>
+                <span class="status status-soon">Bientôt disponible</span>
+              </div>
+              <p style="margin-top: 12px;">
+                Préparation interactive à la certification pilote de drone FAA Part 107 :
+                questions d'entraînement, explications détaillées et suivi des résultats sur iOS et Android.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact &amp; Support</h2>
+        <div class="contact-box">
+          <div class="contact-item">
+            <strong>Support &amp; renseignements</strong>
+            <a href="mailto:omar.aguelmame@gmail.com">omar.aguelmame@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>Éditeur</strong>
+            <span>Fertag — Omar Aguelmame<br />47 rue Vivienne, 75002 Paris, France</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Fertag (Omar Aguelmame). Tous droits réservés.</span>
+      <span>Paris, France</span>
+    </footer>
+  </div>
+</body>
+</html>
